@@ -827,11 +827,18 @@ createLinearEasing((t) => t * t, { samples: 4, tolerance: 0.1 }); // 'linear(0, 
 createSpringEasing(options?: CreateSpringEasingOptions): SpringEasing
 ```
 
-Creates an easing function (`easing`), the time until the spring comes to rest (`duration`, in ms), and a CSS `linear()` string (`css`) from a physical spring model. Setting `duration` as `transition-duration` or similar makes the motion match the speed of the spring. If the spring does not come to rest within `maxDuration`, the motion is cut off at `maxDuration` and moves to the target at the end.
+Creates an easing function (`ease`), the time until the spring comes to rest (`duration`, in ms), and a CSS `linear()` string (`css`) from a physical spring model. Setting `duration` as `transition-duration` or similar makes the motion match the speed of the spring. If the spring does not come to rest within `maxDuration`, the motion is cut off at `maxDuration` and moves to the target at the end.
 
 ```ts
 const { css, duration } = createSpringEasing({ stiffness: 200, damping: 15 });
 element.style.transition = `transform ${duration}ms ${css}`;
+```
+
+`ease` and `duration` have the same names as the options of `playInterpolator` in [`@fringeworks/web-utils`](https://www.npmjs.com/package/@fringeworks/web-utils) and `useAnimatedValue` in [`@fringeworks/react-utils`](https://www.npmjs.com/package/@fringeworks/react-utils), so you can pass them as they are.
+
+```ts
+const { ease, duration } = createSpringEasing();
+playInterpolator(interpolator, callback, { ease, duration });
 ```
 
 | Option         | Type     | Description                                                                           |
@@ -845,12 +852,12 @@ element.style.transition = `transform ${duration}ms ${css}`;
 
 #### Types
 
-| Type                        | Description                                                        |
-| --------------------------- | ------------------------------------------------------------------ |
-| `EasingFunction`            | `(t: number) => number`                                            |
-| `CreateLinearEasingOptions` | Options for `createLinearEasing`                                   |
-| `CreateSpringEasingOptions` | Options for `createSpringEasing`                                   |
-| `SpringEasing`              | Return value of `createSpringEasing` (`easing`, `duration`, `css`) |
+| Type                        | Description                                                      |
+| --------------------------- | ---------------------------------------------------------------- |
+| `EasingFunction`            | `(t: number) => number` (a type from `@fringeworks/types`)       |
+| `CreateLinearEasingOptions` | Options for `createLinearEasing`                                 |
+| `CreateSpringEasingOptions` | Options for `createSpringEasing`                                 |
+| `SpringEasing`              | Return value of `createSpringEasing` (`ease`, `duration`, `css`) |
 
 ## License
 

@@ -1,8 +1,7 @@
-/**
- * イージング関数\
- * 0〜1 の進行度を受け取り、0〜1 (範囲外も可) の値を返す
- */
-export type EasingFunction = (t: number) => number;
+// イージング関数の型（0〜1 の進行度を受け取り、0〜1 (範囲外も可) の値を返す）。
+// createLinearEasing の引数と createSpringEasing の戻り値の型。
+// 利用者が `@fringeworks/types` を入れずに使えるよう、ここから export する
+export type { EasingFunction } from '@fringeworks/types';
 
 export type CreateLinearEasingOptions = {
   /**

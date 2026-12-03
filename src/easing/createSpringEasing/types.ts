@@ -41,9 +41,10 @@ export type CreateSpringEasingOptions = CreateLinearEasingOptions & {
 
 export type SpringEasing = {
   /**
-   * イージング関数
+   * イージング関数。web-utils の `playInterpolator`・react-utils の `useAnimatedValue` などの `ease` と同じ名前にし、
+   * `duration` と一緒にそのまま渡せるようにしている
    */
-  easing: EasingFunction;
+  ease: EasingFunction;
 
   /**
    * ばねが止まるまでの時間 (ms)

@@ -57,7 +57,7 @@ export default function createSpringEasing(
   }
   const seconds = duration / 1000;
 
-  const easing = (t: number) => {
+  const ease = (t: number) => {
     if (t <= 0) {
       return 0;
     }
@@ -68,9 +68,9 @@ export default function createSpringEasing(
   };
 
   return {
-    easing,
+    ease,
     duration,
-    css: createLinearEasing(easing, linearEasingOptions),
+    css: createLinearEasing(ease, linearEasingOptions),
   };
 }
 

@@ -3,14 +3,14 @@ import createSpringEasing from './createSpringEasing';
 
 describe('createSpringEasing', () => {
   it('0 から始まり 1 で終わる', () => {
-    const { easing } = createSpringEasing();
-    expect(easing(0)).toBe(0);
-    expect(easing(1)).toBe(1);
+    const { ease } = createSpringEasing();
+    expect(ease(0)).toBe(0);
+    expect(ease(1)).toBe(1);
   });
 
   it('デフォルトは目標を越えて揺れる', () => {
-    const { easing } = createSpringEasing();
-    const values = Array.from({ length: 101 }, (_, i) => easing(i / 100));
+    const { ease } = createSpringEasing();
+    const values = Array.from({ length: 101 }, (_, i) => ease(i / 100));
     expect(Math.max(...values)).toBeGreaterThan(1.1);
   });
 
@@ -23,17 +23,17 @@ describe('createSpringEasing', () => {
   });
 
   it('duration の後半は目標の近くにいる', () => {
-    const { easing } = createSpringEasing();
+    const { ease } = createSpringEasing();
     for (let i = 95; i <= 100; i++) {
-      expect(Math.abs(easing(i / 100) - 1)).toBeLessThan(0.01);
+      expect(Math.abs(ease(i / 100) - 1)).toBeLessThan(0.01);
     }
   });
 
   it('臨界減衰・過減衰は目標を越えない', () => {
     for (const damping of [20, 40]) {
-      const { easing } = createSpringEasing({ damping });
+      const { ease } = createSpringEasing({ damping });
       for (let i = 0; i <= 100; i++) {
-        expect(easing(i / 100)).toBeLessThanOrEqual(1);
+        expect(ease(i / 100)).toBeLessThanOrEqual(1);
       }
     }
   });
@@ -49,15 +49,15 @@ describe('createSpringEasing', () => {
     const moving = createSpringEasing({ damping: 20, velocity: 10 });
     // 同じ時刻 (50ms) での位置を比べる
     const time = 50;
-    expect(moving.easing(time / moving.duration)).toBeGreaterThan(
-      still.easing(time / still.duration),
+    expect(moving.ease(time / moving.duration)).toBeGreaterThan(
+      still.ease(time / still.duration),
     );
   });
 
-  it('css は easing を createLinearEasing で変換したもの', () => {
+  it('css は ease を createLinearEasing で変換したもの', () => {
     const options = { samples: 50, tolerance: 0.01, decimals: 2 };
-    const { easing, css } = createSpringEasing(options);
-    expect(css).toBe(createLinearEasing(easing, options));
+    const { ease, css } = createSpringEasing(options);
+    expect(css).toBe(createLinearEasing(ease, options));
   });
 
   it('duration に時刻の誤差がたまらない', () => {

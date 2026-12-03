@@ -827,11 +827,18 @@ createLinearEasing((t) => t * t, { samples: 4, tolerance: 0.1 }); // 'linear(0, 
 createSpringEasing(options?: CreateSpringEasingOptions): SpringEasing
 ```
 
-ばねの物理モデルから、イージング関数（`easing`）・ばねが止まるまでの時間（`duration`、ms）・CSS の `linear()` の文字列（`css`）を作ります。`duration` を `transition-duration` などに指定すると、ばねと同じ速さで動きます。`maxDuration` までにばねが止まらない場合は `maxDuration` で打ち切り、最後に目標の位置へ移ります。
+ばねの物理モデルから、イージング関数（`ease`）・ばねが止まるまでの時間（`duration`、ms）・CSS の `linear()` の文字列（`css`）を作ります。`duration` を `transition-duration` などに指定すると、ばねと同じ速さで動きます。`maxDuration` までにばねが止まらない場合は `maxDuration` で打ち切り、最後に目標の位置へ移ります。
 
 ```ts
 const { css, duration } = createSpringEasing({ stiffness: 200, damping: 15 });
 element.style.transition = `transform ${duration}ms ${css}`;
+```
+
+`ease` と `duration` は、[`@fringeworks/web-utils`](https://www.npmjs.com/package/@fringeworks/web-utils) の `playInterpolator` や [`@fringeworks/react-utils`](https://www.npmjs.com/package/@fringeworks/react-utils) の `useAnimatedValue` のオプションと同じ名前なので、そのまま渡せます。
+
+```ts
+const { ease, duration } = createSpringEasing();
+playInterpolator(interpolator, callback, { ease, duration });
 ```
 
 | オプション     | 型       | 説明                                                                    |
@@ -845,12 +852,12 @@ element.style.transition = `transform ${duration}ms ${css}`;
 
 #### 型
 
-| 型                          | 説明                                                         |
-| --------------------------- | ------------------------------------------------------------ |
-| `EasingFunction`            | `(t: number) => number`                                      |
-| `CreateLinearEasingOptions` | `createLinearEasing` のオプション                            |
-| `CreateSpringEasingOptions` | `createSpringEasing` のオプション                            |
-| `SpringEasing`              | `createSpringEasing` の戻り値（`easing`・`duration`・`css`） |
+| 型                          | 説明                                                       |
+| --------------------------- | ---------------------------------------------------------- |
+| `EasingFunction`            | `(t: number) => number`（`@fringeworks/types` の型）       |
+| `CreateLinearEasingOptions` | `createLinearEasing` のオプション                          |
+| `CreateSpringEasingOptions` | `createSpringEasing` のオプション                          |
+| `SpringEasing`              | `createSpringEasing` の戻り値（`ease`・`duration`・`css`） |
 
 ## ライセンス
 
